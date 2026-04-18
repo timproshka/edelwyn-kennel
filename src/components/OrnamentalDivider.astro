@@ -1,0 +1,23 @@
+---
+interface Props {
+  variant?: 'full' | 'short' | 'simple';
+  spacing?: 'tight' | 'normal' | 'wide';
+}
+
+const { variant = 'full', spacing = 'normal' } = Astro.props;
+
+const spacingMap = {
+  tight: 'var(--sp-6)',
+  normal: 'var(--sp-12)',
+  wide: 'var(--sp-16)',
+};
+
+const ornament = variant === 'full' ? '⌒  ❦  ⌒' : variant === 'short' ? '❦' : '·';
+---
+
+<div
+  aria-hidden="true"
+  style={`text-align: center; margin: ${spacingMap[spacing]} 0; font-family: var(--font-display); font-size: 18px; color: var(--taupe); letter-spacing: 12px; opacity: 0.7;`}
+>
+  {ornament}
+</div>

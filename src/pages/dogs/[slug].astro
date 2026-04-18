@@ -1,0 +1,153 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import OrnamentalDivider from '../../components/OrnamentalDivider.astro';
+
+export async function getStaticPaths() {
+  const dogs = await getCollection('dogs');
+  return dogs.map((dog) => ({
+    params: { slug: dog.id.replace(/\.md$/, '') },
+    props: { dog },
+  }));
+}
+
+const { dog } = Astro.props;
+const { Content } = await render(dog);
+const data = dog.data;
+
+const heroSrc = data.heroImage
+  ? typeof data.heroImage === 'string' ? data.heroImage : data.heroImage.src
+  : data.heroPlaceholder
+  || '/og/yumiko-placeholder.svg';
+
+const sexLabel = data.sex === 'female' ? 'Сука' : 'Кобель';
+
+const dogSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Animal',
+  name: data.callName,
+  alternateName: data.name,
+  species: 'Canis lupus familiaris',
+  gender: data.sex === 'female' ? 'Female' : 'Male',
+  birthDate: data.birthDate,
+  color: data.color,
+  description: data.shortBio,
+  owner: { '@type': 'Organization', name: 'Edelwyn Kennel' },
+  image: heroSrc,
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: 'https://edelwyn.vercel.app/' },
+    { '@type': 'ListItem', position: 2, name: 'Собаки', item: 'https://edelwyn.vercel.app/dogs' },
+    { '@type': 'ListItem', position: 3, name: data.callName, item: `https://edelwyn.vercel.app/dogs/${dog.id.replace(/\.md$/, '')}` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${data.callName} — ${data.name} | Edelwyn`}
+  description={`${data.callName}: ${data.color.toLowerCase()} сиба-ину ${data.birthDate.slice(0,4)} г.р., родословная, тесты здоровья, помёты в питомнике Edelwyn.`}
+  type="profile"
+  image={heroSrc}
+  schema={[dogSchema, breadcrumbSchema]}
+>
+  <!-- Hero asymmetric for dog page -->
+  <section class="container hero-asymmetric" style="padding: var(--sp-12) 0;">
+    <div>
+      <p class="label">Производительница питомника · {sexLabel}</p>
+      <h1 class="display-italic" style="margin-top: 16px;">{data.callName}</h1>
+      <p style="font-family: var(--font-display); font-style: italic; color: var(--coffee); font-size: 22px; margin-top: 8px;">
+        {data.name}
+      </p>
+
+      <table class="data-table" style="margin-top: var(--sp-8);">
+        <tbody>
+          <tr><th>Окрас</th><td>{data.color}</td></tr>
+          <tr><th>Дата рождения</th><td>{data.birthDate}</td></tr>
+          <tr><th>Происхождение</th><td>{data.origin}</td></tr>
+          {data.titles.length > 0 && (
+            <tr><th>Титулы</th><td>{data.titles.join(', ')}</td></tr>
+          )}
+          {data.pedigreeDB && (
+            <tr><th>Родословная</th><td><a href={data.pedigreeDB} target="_blank" rel="noopener">База данных →</a></td></tr>
+          )}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="frame">
+      <img
+        src={heroSrc}
+        alt={`${data.callName} — ${data.name}`}
+        style="width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 4px;"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+
+  <OrnamentalDivider variant="short" spacing="normal" />
+
+  <!-- Pedigree -->
+  <section class="container-md section-sm">
+    <p class="label">Родословная</p>
+    <h2 class="display-italic" style="margin-top: 12px;">Линия {data.callName}</h2>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); margin-top: var(--sp-8);">
+      <div class="card" style="padding: var(--sp-6);">
+        <p class="label">Отец</p>
+        <h3 class="display-italic" style="margin-top: 8px; font-size: 22px;">{data.sire.name}</h3>
+        {data.sire.link && (
+          <a href={data.sire.link} target="_blank" rel="noopener" style="margin-top: 12px; font-size: 13px; display: inline-block;">База родословных →</a>
+        )}
+      </div>
+      <div class="card" style="padding: var(--sp-6);">
+        <p class="label">Мать</p>
+        <h3 class="display-italic" style="margin-top: 8px; font-size: 22px;">{data.dam.name}</h3>
+        {data.dam.link && (
+          <a href={data.dam.link} target="_blank" rel="noopener" style="margin-top: 12px; font-size: 13px; display: inline-block;">База родословных →</a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <OrnamentalDivider variant="short" spacing="normal" />
+
+  <!-- Health -->
+  {data.health && (
+    <section class="container-md section-sm">
+      <p class="label">Тесты здоровья</p>
+      <h2 class="display-italic" style="margin-top: 12px;">Документы и обследования</h2>
+
+      <table class="data-table" style="margin-top: var(--sp-6);">
+        <tbody>
+          <tr><th>Дисплазия тазобедренных суставов (HD)</th><td>{data.health.hd}</td></tr>
+          <tr><th>Дисплазия локтевых суставов (ED)</th><td>{data.health.ed}</td></tr>
+          <tr><th>Глаза</th><td>{data.health.eyes}</td></tr>
+          <tr><th>Пателла</th><td>{data.health.patella}</td></tr>
+          <tr><th>ДНК-тесты (PRA-prcd, GM1)</th><td>{data.health.dna}</td></tr>
+        </tbody>
+      </table>
+    </section>
+  )}
+
+  <OrnamentalDivider variant="short" spacing="normal" />
+
+  <!-- Bio content -->
+  <section class="container-sm section-sm">
+    <article style="line-height: 1.85; font-size: 17px;">
+      <Content />
+    </article>
+  </section>
+
+  <OrnamentalDivider variant="full" spacing="wide" />
+
+  <section class="container-sm center section-sm">
+    <h2 class="display-italic">Помёты от {data.callName}</h2>
+    <p class="muted" style="margin-top: var(--sp-4);">Узнайте о текущих и будущих пометах.</p>
+    <a href="/litters" class="btn btn-arrow" style="margin-top: var(--sp-6);">Все помёты</a>
+  </section>
+</BaseLayout>

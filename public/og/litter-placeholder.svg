@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5f0e8"/>
+      <stop offset="100%" stop-color="#e0d4be"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="600" fill="url(#bg2)"/>
+
+  <!-- Three small puppies silhouettes -->
+  <g transform="translate(280, 380)" fill="#a89071" opacity="0.7">
+    <ellipse cx="0" cy="0" rx="55" ry="45"/>
+    <path d="M -50 -25 Q -55 -65 -28 -58 L -25 -35 Z"/>
+    <path d="M 50 -25 Q 55 -65 28 -58 L 25 -35 Z"/>
+    <ellipse cx="0" cy="20" rx="22" ry="18" fill="#faf6ef" opacity="0.7"/>
+    <ellipse cx="-18" cy="-12" rx="3" ry="5" fill="#3d2f24"/>
+    <ellipse cx="18" cy="-12" rx="3" ry="5" fill="#3d2f24"/>
+  </g>
+
+  <g transform="translate(500, 400)" fill="#b8956a" opacity="0.85">
+    <ellipse cx="0" cy="0" rx="70" ry="58"/>
+    <path d="M -64 -32 Q -72 -85 -36 -75 L -32 -45 Z"/>
+    <path d="M 64 -32 Q 72 -85 36 -75 L 32 -45 Z"/>
+    <ellipse cx="0" cy="25" rx="28" ry="22" fill="#faf6ef" opacity="0.7"/>
+    <ellipse cx="-22" cy="-15" rx="4" ry="6" fill="#3d2f24"/>
+    <ellipse cx="22" cy="-15" rx="4" ry="6" fill="#3d2f24"/>
+  </g>
+
+  <g transform="translate(720, 380)" fill="#a89071" opacity="0.7">
+    <ellipse cx="0" cy="0" rx="55" ry="45"/>
+    <path d="M -50 -25 Q -55 -65 -28 -58 L -25 -35 Z"/>
+    <path d="M 50 -25 Q 55 -65 28 -58 L 25 -35 Z"/>
+    <ellipse cx="0" cy="20" rx="22" ry="18" fill="#faf6ef" opacity="0.7"/>
+    <ellipse cx="-18" cy="-12" rx="3" ry="5" fill="#3d2f24"/>
+    <ellipse cx="18" cy="-12" rx="3" ry="5" fill="#3d2f24"/>
+  </g>
+
+  <!-- Caption -->
+  <text x="500" y="120" font-family="'Inter', sans-serif" font-size="13" fill="#a89071" text-anchor="middle" letter-spacing="4">ПОМЁТ I · 2026</text>
+  <text x="500" y="180" font-family="'Cormorant Garamond', Georgia, serif" font-size="48" font-style="italic" fill="#3d2f24" text-anchor="middle" font-weight="300">Edelwyn Litter</text>
+  <text x="500" y="220" font-family="'Cormorant Garamond', Georgia, serif" font-size="22" font-style="italic" fill="#6d553a" text-anchor="middle" font-weight="300">Yumiko × Sire TBD</text>
+
+  <!-- Placeholder note -->
+  <text x="500" y="540" font-family="'Inter', sans-serif" font-size="11" fill="#a89071" text-anchor="middle" letter-spacing="3" opacity="0.7">ФОТО ЩЕНКОВ ПОЯВЯТСЯ ПОСЛЕ РОЖДЕНИЯ</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5f0e8"/>
+      <stop offset="100%" stop-color="#d4c4ad"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.8">
+      <stop offset="60%" stop-color="rgba(0,0,0,0)"/>
+      <stop offset="100%" stop-color="rgba(109,85,58,0.18)"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#vignette)"/>
+
+  <!-- Stylized Shiba head silhouette (taupe watercolor) -->
+  <g transform="translate(400, 440)" fill="#a89071" opacity="0.85">
+    <!-- ears -->
+    <path d="M -110 -90 Q -115 -160 -65 -150 Q -55 -100 -75 -60 Z"/>
+    <path d="M 110 -90 Q 115 -160 65 -150 Q 55 -100 75 -60 Z"/>
+    <!-- head -->
+    <ellipse cx="0" cy="0" rx="120" ry="115"/>
+    <!-- snout (white/cream) -->
+    <ellipse cx="0" cy="50" rx="55" ry="40" fill="#faf6ef" opacity="0.7"/>
+    <!-- nose -->
+    <ellipse cx="0" cy="35" rx="10" ry="7" fill="#3d2f24"/>
+    <!-- eyes -->
+    <ellipse cx="-45" cy="-15" rx="7" ry="10" fill="#3d2f24"/>
+    <ellipse cx="45" cy="-15" rx="7" ry="10" fill="#3d2f24"/>
+    <!-- subtle eyebrow markings -->
+    <ellipse cx="-45" cy="-30" rx="6" ry="3" fill="#faf6ef" opacity="0.6"/>
+    <ellipse cx="45" cy="-30" rx="6" ry="3" fill="#faf6ef" opacity="0.6"/>
+  </g>
+
+  <!-- Decorative ornament -->
+  <text x="400" y="700" font-family="'Cormorant Garamond', Georgia, serif" font-size="32" fill="#a89071" text-anchor="middle" letter-spacing="20" opacity="0.5">⌒  ❦  ⌒</text>
+
+  <!-- Caption -->
+  <text x="400" y="780" font-family="'Cormorant Garamond', Georgia, serif" font-size="36" font-style="italic" fill="#6d553a" text-anchor="middle" font-weight="300">Юмико</text>
+  <text x="400" y="820" font-family="'Inter', sans-serif" font-size="13" fill="#a89071" text-anchor="middle" letter-spacing="3">BRIGHT RAY YUMIKO SMILE</text>
+
+  <!-- Placeholder note -->
+  <text x="400" y="900" font-family="'Inter', sans-serif" font-size="11" fill="#a89071" text-anchor="middle" letter-spacing="2.5" opacity="0.6">ФОТО · СКОРО</text>
+</svg>

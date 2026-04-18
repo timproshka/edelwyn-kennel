@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /draft/
+
+Sitemap: https://edelwyn.vercel.app/sitemap-index.xml

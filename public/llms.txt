@@ -1,0 +1,19 @@
+# Edelwyn Kennel
+> Премиум-питомник японской породы шиба-ину (柴犬) в Москве, основан в 2026 году. Heritage breeding programme. Производительница: Bright Ray Yumiko Smile (рыжая сука 2022 г.р., питомник Bright Ray, Россия). Первый помёт 2026.
+
+Контакт: WhatsApp/Telegram +7 985 615 55 55, Instagram @shibainu_yumiko
+
+## О питомнике
+- [О питомнике Edelwyn](https://edelwyn.vercel.app/about): философия разведения, заводчик, принципы
+- [Резерв и условия](https://edelwyn.vercel.app/reservation): как купить щенка, что входит, договор
+- [Контакты](https://edelwyn.vercel.app/contacts): связаться с заводчиком
+
+## Производительница
+- [Юмико — Bright Ray Yumiko Smile](https://edelwyn.vercel.app/dogs/yumiko): родословная, тесты здоровья, фото
+
+## Помёты
+- [Помёт I · 2026](https://edelwyn.vercel.app/litters/2026-i): первый помёт Юмико, статусы щенков, родословная
+
+## Optional
+- [Все собаки питомника](https://edelwyn.vercel.app/dogs): каталог производителей
+- [Все помёты](https://edelwyn.vercel.app/litters): архив и текущие помёты

@@ -1,0 +1,49 @@
+---
+interface Props {
+  pup: {
+    callName: string;
+    sex: 'female' | 'male';
+    color: string;
+    status: 'available' | 'reserved' | 'taken' | 'kept';
+    photo?: any;
+    notes?: string;
+  };
+  index: number;
+}
+
+const { pup, index } = Astro.props;
+
+const statusLabels = {
+  available: 'Доступен',
+  reserved: 'Резерв',
+  taken: 'В семье',
+  kept: 'Остаётся',
+};
+
+const photoSrc = pup.photo
+  ? typeof pup.photo === 'string'
+    ? pup.photo
+    : pup.photo.src
+  : '/og/litter-placeholder.svg';
+---
+
+<article class="card">
+  <div class="card-img" style="aspect-ratio: 1 / 1;">
+    <img src={photoSrc} alt={`Щенок ${pup.callName}`} loading="lazy" />
+  </div>
+  <div class="card-body">
+    <p class="label">№ {String(index + 1).padStart(2, '0')}</p>
+    <h3 class="display-italic" style="margin: 4px 0 8px;">
+      {pup.callName === 'TBD' ? `Щенок ${index + 1}` : pup.callName}
+    </h3>
+    <p style="font-size: 13px; color: var(--coffee); margin-bottom: 12px;">
+      {pup.sex === 'female' ? 'Девочка' : 'Мальчик'} · {pup.color}
+    </p>
+    <span class={`badge badge-${pup.status}`}>{statusLabels[pup.status]}</span>
+    {pup.notes && (
+      <p style="margin-top: 12px; font-size: 13px; color: var(--ink-soft); line-height: 1.5;">
+        {pup.notes}
+      </p>
+    )}
+  </div>
+</article>

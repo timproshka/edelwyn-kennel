@@ -1,0 +1,184 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import OrnamentalDivider from '../../components/OrnamentalDivider.astro';
+import PuppyCard from '../../components/PuppyCard.astro';
+
+export async function getStaticPaths() {
+  const litters = await getCollection('litters');
+  return litters.map((litter) => ({
+    params: { slug: litter.id.replace(/\.md$/, '') },
+    props: { litter },
+  }));
+}
+
+const { litter } = Astro.props;
+const { Content } = await render(litter);
+const data = litter.data;
+
+const dam = await getEntry('dogs', data.damRef);
+
+const statusLabels = {
+  planned: 'Запланирован',
+  expected: 'Ожидается',
+  born: 'Родились',
+  available: 'Открыт резерв',
+  completed: 'Завершён',
+};
+
+const heroSrc = data.heroImage
+  ? typeof data.heroImage === 'string' ? data.heroImage : data.heroImage.src
+  : '/og/litter-placeholder.svg';
+
+const litterSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: `Щенки сиба-ину, помёт ${data.letter} ${data.year}`,
+  category: 'Pet/Dog/Shiba Inu',
+  brand: { '@type': 'Brand', name: 'Edelwyn Kennel' },
+  description: data.shortDescription,
+  image: heroSrc,
+  offers: {
+    '@type': 'AggregateOffer',
+    priceCurrency: 'RUB',
+    availability:
+      data.status === 'available' ? 'https://schema.org/InStock' :
+      data.status === 'expected' || data.status === 'planned' ? 'https://schema.org/PreOrder' :
+      'https://schema.org/SoldOut',
+    seller: { '@type': 'Organization', name: 'Edelwyn Kennel' },
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: 'https://edelwyn.vercel.app/' },
+    { '@type': 'ListItem', position: 2, name: 'Помёты', item: 'https://edelwyn.vercel.app/litters' },
+    { '@type': 'ListItem', position: 3, name: `Помёт ${data.letter} · ${data.year}`, item: `https://edelwyn.vercel.app/litters/${litter.id.replace(/\.md$/, '')}` },
+  ],
+};
+
+const damSlug = dam ? dam.id.replace(/\.md$/, '') : '';
+---
+
+<BaseLayout
+  title={`Помёт ${data.letter} · ${data.year} — щенки сиба-ину | Edelwyn`}
+  description={`${data.shortDescription} Документы РКФ, чипирование, прививки.`}
+  image={heroSrc}
+  schema={[litterSchema, breadcrumbSchema]}
+>
+  <!-- Hero -->
+  <section class="container hero-asymmetric" style="padding: var(--sp-12) 0;">
+    <div>
+      <p class="label">Помёт {data.letter} · {data.year}</p>
+      <h1 class="display-italic" style="margin-top: 16px;">
+        {data.name || `Помёт ${data.letter}`}
+      </h1>
+      <p style="margin-top: var(--sp-6); font-size: 17px; line-height: 1.7; color: var(--ink-soft);">
+        {data.shortDescription}
+      </p>
+
+      <div style="margin-top: var(--sp-6); display: flex; gap: 12px; align-items: center;">
+        <span class={`badge badge-${data.status === 'available' ? 'available' : data.status === 'completed' ? 'taken' : 'reserved'}`}>
+          {statusLabels[data.status]}
+        </span>
+        <span style="font-size: 13px; color: var(--coffee);">Дата рождения: {data.birthDate}</span>
+      </div>
+
+      <a href="/reservation" class="btn btn-filled btn-arrow" style="margin-top: var(--sp-8);">
+        Заполнить анкету
+      </a>
+    </div>
+
+    <div class="frame">
+      <img
+        src={heroSrc}
+        alt={`Помёт ${data.letter} ${data.year} от Юмико`}
+        style="width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 4px;"
+        loading="eager"
+      />
+    </div>
+  </section>
+
+  <OrnamentalDivider variant="short" spacing="normal" />
+
+  <!-- Parents -->
+  <section class="container-md section-sm">
+    <p class="label center">Родители помёта</p>
+    <h2 class="display-italic center" style="margin-top: 12px;">Линия Юмико × Sire</h2>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); margin-top: var(--sp-8);">
+      {dam && (
+        <a href={`/dogs/${damSlug}`} class="card card-link" style="padding: var(--sp-6);">
+          <p class="label">Мать</p>
+          <h3 class="display-italic" style="margin-top: 8px; font-size: 24px;">{dam.data.callName}</h3>
+          <p style="margin-top: 4px; font-size: 14px; color: var(--coffee); font-family: var(--font-display); font-style: italic;">
+            {dam.data.name}
+          </p>
+          <p style="margin-top: 12px; font-size: 13px; color: var(--ink-soft);">
+            {dam.data.color}, {dam.data.origin}
+          </p>
+        </a>
+      )}
+
+      <div class="card" style="padding: var(--sp-6);">
+        <p class="label">Отец</p>
+        <h3 class="display-italic" style="margin-top: 8px; font-size: 24px;">{data.sire.name}</h3>
+        {data.sire.kennel && (
+          <p style="margin-top: 4px; font-size: 14px; color: var(--coffee); font-family: var(--font-display); font-style: italic;">
+            Питомник {data.sire.kennel}
+          </p>
+        )}
+        {data.sire.link && (
+          <a href={data.sire.link} target="_blank" rel="noopener" style="margin-top: 12px; font-size: 13px; display: inline-block;">База родословных →</a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <OrnamentalDivider variant="short" spacing="normal" />
+
+  <!-- Puppies grid -->
+  {data.pups.length > 0 ? (
+    <section class="container section-sm">
+      <p class="label center">Щенки помёта</p>
+      <h2 class="display-italic center" style="margin-top: 12px;">
+        {data.pups.length} {data.pups.length === 1 ? 'щенок' : data.pups.length < 5 ? 'щенка' : 'щенков'}
+      </h2>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--sp-6); margin-top: var(--sp-8);">
+        {data.pups.map((pup, i) => <PuppyCard pup={pup} index={i} />)}
+      </div>
+    </section>
+  ) : (
+    <section class="container-md center section-sm">
+      <p class="muted" style="font-style: italic; font-size: 17px;">
+        Помёт ещё не родился. Карточки щенков появятся после рождения и первых ветеринарных осмотров.
+      </p>
+    </section>
+  )}
+
+  <OrnamentalDivider variant="short" spacing="normal" />
+
+  <!-- Markdown content -->
+  <section class="container-sm section-sm">
+    <article style="line-height: 1.85; font-size: 17px;">
+      <Content />
+    </article>
+  </section>
+
+  <OrnamentalDivider variant="full" spacing="wide" />
+
+  <section class="container-sm center section-sm">
+    <h2 class="display-italic">Хотите щенка из этого помёта?</h2>
+    <p class="muted" style="margin-top: var(--sp-4); font-size: 17px;">
+      Заполните анкету или напишите в WhatsApp — расскажем подробности
+      и обсудим резерв.
+    </p>
+    <div style="margin-top: var(--sp-8); display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+      <a href="/reservation" class="btn btn-filled btn-arrow">Анкета на щенка</a>
+      <a href="https://wa.me/79856155555" class="btn btn-ghost" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </section>
+</BaseLayout>

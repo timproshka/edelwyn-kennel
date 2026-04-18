@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OrnamentalDivider from '../components/OrnamentalDivider.astro';
+
+const principles = [
+  {
+    title: 'Сохранение типа породы',
+    body: 'Мы строим программу разведения вокруг японского стандарта FCI №257. Шиба-ину должна оставаться шиба-ину — компактная, гордая, балансная.',
+  },
+  {
+    title: 'Здоровье через тесты',
+    body: 'Все производители Edelwyn проходят обязательные генетические тесты (PRA-prcd, GM1) и обследования суставов до вязки. Бумажная гарантия здоровья — стандарт, не опция.',
+  },
+  {
+    title: 'Выбор хозяев, а не клиентов',
+    body: 'Мы выбираем семьи для каждого щенка. Анкета, разговор, видеозвонок — это про долгие отношения, а не про продажу.',
+  },
+  {
+    title: 'Поддержка после передачи',
+    body: 'Когда щенок переезжает домой, отношения только начинаются. Консультации по уходу, питанию, социализации — на всю жизнь собаки.',
+  },
+];
+---
+
+<BaseLayout
+  title="О питомнике Edelwyn — заводчик сиба ину в Москве"
+  description="История питомника Edelwyn, философия разведения шиба-ину, принципы работы заводчика. Heritage breeding programme в Москве."
+>
+  <section class="container-md section">
+    <p class="label center">О питомнике</p>
+    <h1 class="display-italic center" style="margin-top: 16px;">
+      Edelwyn Kennel
+    </h1>
+    <p class="muted center" style="max-width: 580px; margin: var(--sp-6) auto 0; font-size: 18px;">
+      Heritage breeding programme японской породы шиба-ину
+      в Москве. Основан в 2026 году.
+    </p>
+  </section>
+
+  <OrnamentalDivider variant="full" spacing="normal" />
+
+  <!-- Story -->
+  <section class="container-sm section-sm">
+    <p class="label">Наша история</p>
+    <h2 class="display-italic" style="margin-top: 12px;">Почему именно шиба-ину</h2>
+    <p style="margin-top: var(--sp-6); line-height: 1.8; font-size: 17px;">
+      Шиба-ину (柴犬) — самая маленькая из шести коренных японских пород.
+      В 1936 году объявлена природным памятником Японии. Стандарт FCI №257
+      описывает её как живую, бдительную и независимую — именно эти качества
+      делают шиба самой узнаваемой собакой японской культуры.
+    </p>
+    <p style="margin-top: var(--sp-4); line-height: 1.8; font-size: 17px;">
+      [TBD от заводчика — личная история о том, как шиба пришла в семью,
+      что отличает эту породу от других и почему было принято решение
+      открыть собственный питомник.]
+    </p>
+  </section>
+
+  <OrnamentalDivider variant="short" spacing="normal" />
+
+  <!-- Philosophy / Principles -->
+  <section class="container section-sm">
+    <p class="label center">Философия разведения</p>
+    <h2 class="display-italic center" style="margin-top: 12px;">Четыре принципа Edelwyn</h2>
+
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-8); margin-top: var(--sp-12); max-width: 920px; margin-inline: auto;">
+      {principles.map((p, i) => (
+        <div class="card" style="padding: var(--sp-8); background: var(--cream);">
+          <p class="label label-mono" style="color: var(--taupe);">№ {String(i + 1).padStart(2, '0')}</p>
+          <h3 class="display-italic" style="margin: 12px 0;">{p.title}</h3>
+          <p style="line-height: 1.7; color: var(--ink-soft);">{p.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <OrnamentalDivider variant="short" spacing="normal" />
+
+  <!-- Breeder -->
+  <section class="container-sm section-sm">
+    <p class="label">Заводчик</p>
+    <h2 class="display-italic" style="margin-top: 12px;">О человеке за питомником</h2>
+    <p style="margin-top: var(--sp-6); line-height: 1.8; font-size: 17px;">
+      [TBD — текст о заводчике, опыте с породой, увлечениях, философии работы с собаками.
+      Этот блок критически важен для доверия — лица и истории работают сильнее всего.]
+    </p>
+    <p style="margin-top: var(--sp-4); line-height: 1.8; font-size: 17px;">
+      Член РКФ. Резиденция в Москве. Каждое решение о вязке принимается
+      с участием опытных консультантов из российских и международных
+      кеннел-клубов.
+    </p>
+  </section>
+
+  <OrnamentalDivider variant="full" spacing="wide" />
+
+  <section class="container-sm center section-sm">
+    <h2 class="display-italic">Готовы познакомиться?</h2>
+    <p class="muted" style="margin-top: var(--sp-4); font-size: 17px;">
+      Самый честный разговор — голосом или видеозвонком.
+      Напишите нам — расскажем про линии, тесты и подход.
+    </p>
+    <div style="margin-top: var(--sp-8); display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+      <a href="/contacts" class="btn btn-filled btn-arrow">Контакты</a>
+      <a href="/dogs/yumiko" class="btn btn-ghost">Юмико</a>
+    </div>
+  </section>
+</BaseLayout>

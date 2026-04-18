@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  dog: CollectionEntry<'dogs'>;
+  variant?: 'default' | 'compact';
+}
+
+const { dog, variant = 'default' } = Astro.props;
+const { data, id } = dog;
+const slug = id.replace(/\.md$/, '');
+
+const heroSrc =
+  data.heroImage
+    ? typeof data.heroImage === 'string'
+      ? data.heroImage
+      : data.heroImage.src
+    : data.heroPlaceholder ||
+      '/og/yumiko-placeholder.svg';
+---
+
+<a href={`/dogs/${slug}`} class="card card-link" data-variant={variant}>
+  <div class="card-img">
+    <img src={heroSrc} alt={`${data.callName} — ${data.name}`} loading="lazy" />
+  </div>
+  <div class="card-body">
+    <p class="label">{data.sex === 'female' ? 'Сука' : 'Кобель'} · {data.color}</p>
+    <h3 class="display-italic" style="margin-top: 4px; margin-bottom: 8px;">{data.callName}</h3>
+    <p style="font-size: 13px; color: var(--coffee); font-family: var(--font-display); font-style: italic; line-height: 1.4;">
+      {data.name}
+    </p>
+    {variant === 'default' && (
+      <p style="margin-top: 16px; font-size: 14px; color: var(--ink-soft); line-height: 1.6;">
+        {data.shortBio}
+      </p>
+    )}
+    <p style="margin-top: 16px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--taupe);">
+      Узнать больше →
+    </p>
+  </div>
+</a>

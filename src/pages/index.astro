@@ -1,0 +1,266 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OrnamentalDivider from '../components/OrnamentalDivider.astro';
+
+const yumiko = await getEntry('dogs', 'yumiko');
+const litters = await getCollection('litters');
+const currentLitter = litters[0];
+
+const yumikoSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Animal',
+  name: 'Юмико',
+  alternateName: 'Bright Ray Yumiko Smile',
+  species: 'Canis lupus familiaris',
+  gender: 'Female',
+  birthDate: '2022',
+  color: 'Red (рыжий)',
+  owner: { '@type': 'Organization', name: 'Edelwyn Kennel' },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Сколько стоит щенок шиба-ину в Москве в 2026 году?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Стоимость щенка шиба-ину зависит от класса (pet, breed, show), пола и окраса. В питомнике Edelwyn точная цена обсуждается индивидуально после получения анкеты резерва. В стоимость входит полный пакет документов РКФ/FCI, метрика, ветпаспорт, чипирование, прививки и пожизненная поддержка заводчика.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Какие документы вы предоставляете на щенка?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Каждый щенок Edelwyn получает: метрику РКФ с правом обмена на родословную FCI, ветеринарный паспорт международного образца с возрастными прививками и дегельминтизацией, микрочип ISO 11784/11785 и договор резерва.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'В каком возрасте можно забрать щенка шиба-ину?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Щенки переезжают к новым владельцам после 3 месяцев — после второй вакцинации, чипирования и завершения базовой социализации в питомнике.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Чем отличается шиба-ину от акита-ину?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Шиба-ину (柴犬) — самая маленькая из 6 японских пород, рост 35-40 см, вес 8-10 кг. Акита-ину значительно крупнее (61-67 см, 30-50 кг). Обе породы — национальное достояние Японии, но шиба более компактна, активна и подходит для квартирного содержания.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Edelwyn Kennel — питомник сиба ину в Москве"
+  description="Премиум-питомник японских шиба-ину в Москве. Щенки от титулованных родителей, документы РКФ/FCI, сопровождение. Открыт резерв на помёт 2026."
+  schema={[yumikoSchema, faqSchema]}
+>
+  <!-- ============ HERO ASYMMETRIC ============ -->
+  <section class="container hero-asymmetric">
+    <div>
+      <p class="label">№ 01 · Est. 2026 · Москва</p>
+      <p class="eyebrow" style="margin-top: 16px;">Питомник японских шиба-ину</p>
+
+      <h1 style="margin-top: 12px; line-height: 0.95;">
+        Bright Ray<br />
+        <em style="color: var(--coffee); font-weight: 300;">Yumiko</em><br />
+        Smile
+      </h1>
+
+      <p class="muted" style="max-width: 460px; margin-top: 28px; font-size: 17px; line-height: 1.7;">
+        Наша основательница — рыжая сука японской породы шиба-ину
+        из питомника <em>Bright Ray</em>. Открываем резерв на первый помёт
+        <strong>Edelwyn</strong> весны 2026.
+      </p>
+
+      <div style="margin-top: 36px; display: flex; gap: 16px; flex-wrap: wrap;">
+        <a href="/litters/2026-i" class="btn btn-filled btn-arrow">Помёт 2026</a>
+        <a href="/dogs/yumiko" class="btn btn-ghost">О Юмико</a>
+      </div>
+
+      <p class="label label-mono" style="margin-top: 48px; color: var(--taupe); letter-spacing: 2px;">
+        РКФ · FCI Standard № 257 · 柴犬
+      </p>
+    </div>
+
+    <div>
+      <div class="frame">
+        <img
+          src={yumiko?.data.heroPlaceholder ||
+            '/og/yumiko-placeholder.svg'}
+          alt="Bright Ray Yumiko Smile — производительница питомника Edelwyn"
+          style="width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 4px;"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </section>
+
+  <OrnamentalDivider variant="full" spacing="wide" />
+
+  <!-- ============ KENNEL INTRO ============ -->
+  <section class="container-md center reveal" style="padding: var(--sp-12) var(--sp-6);">
+    <p class="label">Питомник Edelwyn</p>
+    <h2 class="display-italic" style="margin-top: 16px; max-width: 720px; margin-inline: auto;">
+      «Каждый щенок — продолжение древней истории породы»
+    </h2>
+    <p class="muted" style="max-width: 600px; margin: var(--sp-6) auto 0; font-size: 17px;">
+      Edelwyn — питомник японской породы шиба-ину, запущенный в 2026 году
+      на одной производительнице безупречного происхождения. Heritage
+      breeding programme, ориентированная на сохранение типа породы
+      и здоровье будущих поколений.
+    </p>
+  </section>
+
+  <OrnamentalDivider variant="short" spacing="normal" />
+
+  <!-- ============ CURRENT LITTER ============ -->
+  {currentLitter && (
+    <section class="container section-sm reveal">
+      <div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--sp-12); align-items: center;" class="hero-asymmetric">
+        <div>
+          <p class="label">Текущий помёт</p>
+          <h2 class="display-italic" style="margin-top: 12px;">Помёт {currentLitter.data.letter} · {currentLitter.data.year}</h2>
+          <p class="muted" style="margin-top: 16px; line-height: 1.7;">
+            {currentLitter.data.shortDescription}
+          </p>
+          <a href={`/litters/${currentLitter.id.replace(/\.md$/, '')}`} class="btn btn-arrow" style="margin-top: 28px;">
+            Подробнее о помёте
+          </a>
+        </div>
+        <div class="frame">
+          <img
+            src="/og/litter-placeholder.svg"
+            alt={`Помёт ${currentLitter.data.letter} ${currentLitter.data.year}`}
+            style="width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 4px;"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+  )}
+
+  <OrnamentalDivider variant="short" spacing="normal" />
+
+  <!-- ============ MEET YUMIKO ============ -->
+  <section class="container section-sm reveal">
+    <div class="center">
+      <p class="label">Знакомьтесь</p>
+      <h2 class="display-italic" style="margin-top: 12px;">Юмико</h2>
+      <p class="muted" style="max-width: 540px; margin: var(--sp-4) auto 0;">
+        Рыжая шиба-ину 2022 года рождения, мать первого помёта
+        и сердце питомника Edelwyn.
+      </p>
+    </div>
+
+    <div style="max-width: 880px; margin: var(--sp-8) auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6);" class="hero-asymmetric">
+      <div class="frame">
+        <img
+          src={yumiko?.data.heroPlaceholder || '/og/yumiko-placeholder.svg'}
+          alt="Юмико — рыжая шиба-ину"
+          style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 4px;"
+          loading="lazy"
+        />
+      </div>
+      <div style="display: flex; flex-direction: column; justify-content: center;">
+        <table class="data-table" style="margin-bottom: 24px;">
+          <tbody>
+            <tr><th>Полное имя</th><td>Bright Ray Yumiko Smile</td></tr>
+            <tr><th>Окрас</th><td>Красный (рыжий)</td></tr>
+            <tr><th>Происхождение</th><td>Питомник Bright Ray</td></tr>
+            <tr><th>Год рождения</th><td>2022</td></tr>
+          </tbody>
+        </table>
+        <a href="/dogs/yumiko" class="btn btn-arrow" style="align-self: flex-start;">
+          Полный профиль
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <OrnamentalDivider variant="full" spacing="wide" />
+
+  <!-- ============ FAQ for AEO ============ -->
+  <section class="container-md section-sm reveal">
+    <p class="label center">Частые вопросы</p>
+    <h2 class="display-italic center" style="margin-top: 12px;">О породе и щенках</h2>
+
+    <dl style="margin-top: var(--sp-12); display: grid; gap: var(--sp-8);">
+      <div>
+        <dt class="display-italic" style="font-size: 22px; color: var(--ink); margin-bottom: 8px;">
+          Сколько стоит щенок шиба-ину в Москве в 2026 году?
+        </dt>
+        <dd style="line-height: 1.7; color: var(--ink-soft);">
+          Стоимость зависит от класса (pet, breed, show), пола и окраса.
+          В питомнике Edelwyn точная цена обсуждается индивидуально после получения
+          анкеты резерва. В стоимость входит полный пакет документов РКФ/FCI,
+          метрика, ветпаспорт, чипирование, прививки и пожизненная поддержка заводчика.
+        </dd>
+      </div>
+
+      <div>
+        <dt class="display-italic" style="font-size: 22px; color: var(--ink); margin-bottom: 8px;">
+          Какие документы вы предоставляете на щенка?
+        </dt>
+        <dd style="line-height: 1.7; color: var(--ink-soft);">
+          Каждый щенок Edelwyn получает: метрику РКФ с правом обмена на родословную FCI,
+          ветеринарный паспорт международного образца с возрастными прививками,
+          микрочип ISO 11784/11785 и договор резерва, фиксирующий условия передачи
+          и обязательства обеих сторон.
+        </dd>
+      </div>
+
+      <div>
+        <dt class="display-italic" style="font-size: 22px; color: var(--ink); margin-bottom: 8px;">
+          В каком возрасте можно забрать щенка шиба-ину?
+        </dt>
+        <dd style="line-height: 1.7; color: var(--ink-soft);">
+          Щенки переезжают к новым владельцам не ранее 3 месяцев — после второй
+          вакцинации, чипирования и завершения базовой социализации
+          в условиях питомника.
+        </dd>
+      </div>
+
+      <div>
+        <dt class="display-italic" style="font-size: 22px; color: var(--ink); margin-bottom: 8px;">
+          Чем отличается шиба-ину от акита-ину?
+        </dt>
+        <dd style="line-height: 1.7; color: var(--ink-soft);">
+          Шиба-ину (柴犬) — самая маленькая из 6 коренных японских пород,
+          рост 35-40 см, вес 8-10 кг. Акита-ину значительно крупнее
+          (61-67 см, 30-50 кг). Обе породы — национальное достояние Японии,
+          но шиба более компактна, активна и лучше адаптирована
+          к квартирному содержанию.
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <OrnamentalDivider variant="full" spacing="wide" />
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="container-sm center section-sm reveal">
+    <p class="label">Свяжитесь с нами</p>
+    <h2 class="display-italic" style="margin-top: 16px;">
+      Готовы открыть резерв на щенка?
+    </h2>
+    <p class="muted" style="margin-top: var(--sp-4); font-size: 17px;">
+      Заполните анкету или напишите напрямую — обсудим класс, пол и окрас,
+      расскажем про родителей и дату передачи.
+    </p>
+    <div style="margin-top: var(--sp-8); display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+      <a href="/reservation" class="btn btn-filled btn-arrow">Анкета на щенка</a>
+      <a href="https://wa.me/79856155555" class="btn btn-ghost" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </section>
+</BaseLayout>

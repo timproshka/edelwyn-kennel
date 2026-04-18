@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import OrnamentalDivider from '../../components/OrnamentalDivider.astro';
+import LitterCard from '../../components/LitterCard.astro';
+
+const litters = (await getCollection('litters')).sort(
+  (a, b) => b.data.year - a.data.year
+);
+---
+
+<BaseLayout
+  title="Помёты сиба ину питомника Edelwyn Kennel | Москва"
+  description="Все помёты питомника Edelwyn: щенки шиба-ину с документами РКФ, фото, цены и условия резерва. Текущие и архивные пометы."
+>
+  <section class="container-md section">
+    <p class="label center">Каталог</p>
+    <h1 class="display-italic center" style="margin-top: 16px;">Помёты Edelwyn</h1>
+    <p class="muted center" style="max-width: 580px; margin: var(--sp-6) auto 0; font-size: 17px;">
+      Каждый помёт — отдельная глава в истории питомника.
+      Здесь вы найдёте текущие и завершённые пометы со статусами щенков.
+    </p>
+  </section>
+
+  <OrnamentalDivider variant="full" spacing="normal" />
+
+  <section class="container section-sm">
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: var(--sp-8);">
+      {litters.map((litter) => <LitterCard litter={litter} />)}
+    </div>
+
+    {litters.length === 1 && (
+      <p class="muted center" style="margin-top: var(--sp-12); font-style: italic;">
+        Это первый помёт нашего молодого питомника.
+        Архив пополняется с каждым новым годом разведения.
+      </p>
+    )}
+  </section>
+</BaseLayout>

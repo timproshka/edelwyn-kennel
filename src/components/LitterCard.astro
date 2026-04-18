@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  litter: CollectionEntry<'litters'>;
+}
+
+const { litter } = Astro.props;
+const { data, id } = litter;
+const slug = id.replace(/\.md$/, '');
+
+const heroSrc = data.heroImage
+  ? typeof data.heroImage === 'string'
+    ? data.heroImage
+    : data.heroImage.src
+  : '/og/litter-placeholder.svg';
+
+const statusLabels: Record<string, string> = {
+  planned: 'Запланирован',
+  expected: 'Ожидается',
+  born: 'Родился',
+  available: 'Открыт резерв',
+  completed: 'Завершён',
+};
+
+const availableCount = data.pups.filter((p) => p.status === 'available').length;
+---
+
+<a href={`/litters/${slug}`} class="card card-link">
+  <div class="card-img" style="aspect-ratio: 16 / 9;">
+    <img src={heroSrc} alt={`Помёт ${data.letter} · ${data.year}`} loading="lazy" />
+  </div>
+  <div class="card-body">
+    <p class="label">Помёт {data.letter} · {data.year}</p>
+    <h3 class="display-italic" style="margin: 4px 0 12px;">
+      {data.name || `Помёт ${data.letter}`}
+    </h3>
+    <p style="font-size: 14px; color: var(--ink-soft); line-height: 1.6;">
+      {data.shortDescription}
+    </p>
+    <div style="display: flex; gap: 12px; align-items: center; margin-top: 16px;">
+      <span class={`badge badge-${data.status === 'available' ? 'available' : data.status === 'completed' ? 'taken' : 'reserved'}`}>
+        {statusLabels[data.status] || data.status}
+      </span>
+      {availableCount > 0 && (
+        <span style="font-size: 12px; color: var(--coffee);">
+          Доступно щенков: {availableCount}
+        </span>
+      )}
+    </div>
+  </div>
+</a>
